@@ -619,29 +619,51 @@ figcaption{font-size:14px;color:var(--mute);margin-top:12px}
     document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');var el=id==='#top'?0:document.querySelector(id);if(el===null)return;e.preventDefault();lenis.scrollTo(el,{offset:id==='#top'?0:-74});});});
   }
 
-  /* úvodní animace */
-  if(introOn){
-    if(lenis) lenis.stop();
-    var lay=document.getElementById('intro'), isig=lay.querySelector('.i-sig'), done=false, tOut;
-    var brand0=document.querySelector('.brand');
+  /* úvodní animace: hraje se při první návštěvě a znovu, když se na začátku stránky táhne dál nahoru */
+  var introTpl=document.getElementById('intro').cloneNode(true), brand0=document.querySelector('.brand'), playing=false, lastEnd=0;
+  if(!introOn) document.getElementById('intro').remove();
+  function playIntro(first){
+    if(playing) return; playing=true;
+    var lay=document.getElementById('intro');
+    if(!lay){lay=introTpl.cloneNode(true);document.body.insertBefore(lay,document.body.firstChild);}
+    html.classList.add('intro'); if(lenis) lenis.stop();
+    var isig=lay.querySelector('.i-sig'), done=false, tOut;
     function finish(){
       if(done) return; done=true; clearTimeout(tOut);
-      var t=document.querySelector('.brand .sig').getBoundingClientRect(), r=isig.getBoundingClientRect();
+      var t=brand0.querySelector('.sig').getBoundingClientRect(), r=isig.getBoundingClientRect();
       lay.classList.add('out');
       isig.style.transform='translate('+(t.left-r.left)+'px,'+(t.top-r.top)+'px) scale('+(t.height/r.height)+')';
       setTimeout(function(){
-        brand0.classList.add('signed-now'); html.classList.remove('intro'); lay.remove();
+        brand0.classList.remove('signed');brand0.classList.add('signed-now'); html.classList.remove('intro'); lay.remove();
         try{sessionStorage.setItem('jh-intro','1')}catch(e){}
-        if(lenis) lenis.start(); pageIn();
+        if(lenis) lenis.start(); if(first) pageIn();
+        playing=false; lastEnd=Date.now(); pull=0;
+        removeEventListener('keydown',skip); removeEventListener('wheel',skipW); removeEventListener('touchmove',skip);
       },800);
     }
     function skip(){ if(done) return; lay.classList.add('fast'); setTimeout(finish,60); }
+    function skipW(e){ if(e.deltaY>0) skip(); }
     tOut=setTimeout(finish,3700);
     lay.addEventListener('click',skip);
-    addEventListener('keydown',skip,{once:true});
-    addEventListener('wheel',skip,{once:true,passive:true});
-    addEventListener('touchmove',skip,{once:true,passive:true});
+    setTimeout(function(){
+      addEventListener('keydown',skip); addEventListener('wheel',skipW,{passive:true}); addEventListener('touchmove',skip,{passive:true});
+    },first?0:250);
   }
+  if(introOn) playIntro(true);
+  /* návrat k podpisu: na samém začátku stránky dál nahoru (kolečko i tah prstem) */
+  var pull=0, ty=null, topSince=scrollY<=0?Date.now():0;
+  addEventListener('scroll',function(){ if(scrollY<=0){ if(!topSince) topSince=Date.now(); } else { topSince=0; pull=0; } },{passive:true});
+  addEventListener('wheel',function(e){
+    if(playing||Date.now()-lastEnd<1200) return;
+    /* počítá se až po chvíli na začátku stránky, aby setrvačnost scrollu animaci nespustila omylem */
+    if(topSince&&Date.now()-topSince>900&&e.deltaY<0){ pull+= -e.deltaY; if(pull>360) playIntro(false); } else if(e.deltaY>0) pull=0;
+  },{passive:true});
+  addEventListener('touchstart',function(e){ ty=(topSince&&Date.now()-topSince>900)?e.touches[0].clientY:null; },{passive:true});
+  brand0.addEventListener('click',function(e){ if(scrollY<=5&&!playing){ e.preventDefault(); playIntro(false); } });
+  addEventListener('touchmove',function(e){
+    if(ty===null||playing||Date.now()-lastEnd<1200) return;
+    if(e.touches[0].clientY-ty>140){ ty=null; playIntro(false); }
+  },{passive:true});
 
   /* lišta při scrollu + jemná paralaxa znaku */
   var top=document.getElementById('topbar'), mark=document.getElementById('mark');
