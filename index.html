@@ -281,6 +281,18 @@ html.lenis,html.lenis body{height:auto}
 
 @media (max-width:860px){.cg-social,.cg-brand{grid-column:1 / -1}}
 
+/* návrh webu */
+.webgrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:12px;align-content:start}
+.webgrid figure{margin:0}
+.webgrid .wg-desk{grid-column:1;grid-row:1}
+.webgrid .wg-mob{grid-column:2;grid-row:1 / span 2;align-self:start}
+.webgrid figure:nth-child(3){grid-column:1;grid-row:2}
+.webgrid figure:nth-child(4){grid-column:1 / -1;grid-row:3}
+.web-frame{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.web-frame img{width:100%;height:auto;display:block}
+.web-frame.phone{border-radius:14px;border:2px solid var(--ink)}
+@media (max-width:560px){.webgrid{grid-template-columns:1fr 1fr}.webgrid .wg-desk,.webgrid figure:nth-child(3),.webgrid figure:nth-child(4){grid-column:1 / -1;grid-row:auto}.webgrid .wg-mob{grid-column:1 / span 1;grid-row:auto}}
+
 /* mailing */
 .mail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
 .mail-grid figure{margin:0}
@@ -522,6 +534,26 @@ html.lenis,html.lenis body{height:auto}
         </ul>
         <p class="tools">Návrh pro tisk v Affinity</p>
         <p><a href="https://www.optikahrdlickova.cz/" target="_blank" rel="noopener">Web klienta</a>&nbsp;&nbsp;&nbsp;<a href="https://www.ulicnikul.cz/" target="_blank" rel="noopener">Časopis Uličník</a></p>
+      </div>
+    </article>
+
+    <article class="project flip" data-group="Optika">
+      <div class="media webgrid">
+        <figure class="wg-desk"><div class="web-frame"><img src="images/optika-web-uvod.jpg" alt="Návrh webu Optika Petra Hrdličková: úvodní obrazovka s logem" loading="lazy"></div><figcaption>Úvodní obrazovka</figcaption></figure>
+        <figure class="wg-mob"><div class="web-frame phone"><img src="images/optika-web-mobil.jpg" alt="Návrh webu Optika Petra Hrdličková na mobilu" loading="lazy"></div><figcaption>Mobilní verze</figcaption></figure>
+        <figure><div class="web-frame"><img src="images/optika-web-obruby.jpg" alt="Návrh webu: sekce s obrubami a značkami" loading="lazy"></div><figcaption>Sekce obrub a značek</figcaption></figure>
+        <figure><div class="web-frame"><img src="images/optika-web-poukaz.jpg" alt="Návrh webu: dárkový poukaz" loading="lazy"></div><figcaption>Dárkové poukazy</figcaption></figure>
+      </div>
+      <div class="copy">
+        <span class="status">Návrh, zatím nespuštěno</span>
+        <p class="client">Optika Petra Hrdličková, zakázka</p>
+        <h3>Návrh nového webu</h3>
+        <p>Jednostránkový web, který navazuje na leták a vizitky: stejné logo, barvy i tón. Zákazník na jednom místě najde měření zraku, obruby, kontaktní čočky, dárkové poukazy a kontakt.</p>
+        <ul class="facts">
+          <li><strong>Jednotná identita</strong> s tištěnými materiály optiky</li>
+          <li><strong>Mobilní verze</strong> s tlačítkem pro rychlé zavolání</li>
+        </ul>
+        <p class="tools">HTML, CSS</p>
       </div>
     </article>
 
