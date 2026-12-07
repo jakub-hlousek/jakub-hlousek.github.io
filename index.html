@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('jh-intro'))document.documentElement.classList.add('intro')}catch(e){}</script>
 <title>Jakub Hloušek – video, grafika, web a obsah</title>
 <meta name="description" content="Portfolio Jakuba Hlouška: střih videa, grafika pro tisk i sítě, návrhy webů, e-maily a články pro sport. Hledám místo v marketingu a tvorbě obsahu.">
@@ -31,7 +33,7 @@
 @font-face{font-family:'Schibsted Grotesk';src:url(fonts/schibsted-grotesk.woff) format('woff');font-weight:400 900;font-display:swap}
 :root{--display:'Big Shoulders Display','Arial Narrow',sans-serif;--paper:#efece4;--paper2:#e5e1d6;--ink:#0d0f1a;--mute:#55565f;--blue:#2433d6;--blue-l:#7d87ff;--line:#cfcabd;--sh:8px;--wrap:1180px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 html.lenis{scroll-behavior:auto}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
@@ -103,6 +105,7 @@ html.intro .top .sig{visibility:hidden}
 .top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .2s}
 .top.scrolled{border-color:var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+.brand .nb{color:var(--blue);font-weight:inherit}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:.01em}
 .sig{position:relative;display:block;height:52px;aspect-ratio:1239/1569}
 .sig .hd{position:absolute;inset:0;width:100%;height:100%}
@@ -127,11 +130,21 @@ html.intro .top .sig{visibility:hidden}
 .cvpop a{display:flex;flex-direction:column;padding:10px 12px;border-radius:9px;text-decoration:none}
 .cvpop a:hover{background:var(--paper2)}
 .cvpop small{color:var(--mute);font-size:13px}
-@media(max-width:760px){.nav ul{display:none}.brand>span:last-child{display:none}}
+@media(max-width:760px){
+  .nav{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:6px;row-gap:4px}
+  .nav nav{order:3;width:100%;margin:0 calc(-1*clamp(18px,4vw,40px));padding:0 clamp(18px,4vw,40px);overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}
+  .nav nav::-webkit-scrollbar{display:none}
+  .nav ul{gap:22px;padding:6px 24px 8px 0;white-space:nowrap;font-size:15px}
+  .nav ul li{flex:none}
+  .nav ul a{padding:8px 0}
+  .sig{height:44px}
+}
+@media(max-width:760px){html{scroll-padding-top:118px}}
+@media(max-width:400px){.brand>span:last-child{display:none}}
 </style>
 <header class="top" id="topbar">
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="Jakub Hloušek, na začátek"><span class="sig" aria-hidden="true"><i class="hd sig-sh" style="--m:url(kresby/logo-stin.svg)"></i><i class="hd sig-ink" style="--m:url(kresby/logo-tah.svg)"></i></span><span>Jakub Hloušek</span></a>
+    <a class="brand" href="#top" aria-label="Jakub Hloušek, na začátek"><span class="sig" aria-hidden="true"><i class="hd sig-sh" style="--m:url(kresby/logo-stin.svg)"></i><i class="hd sig-ink" style="--m:url(kresby/logo-tah.svg)"></i></span><span><b class="nb">Jakub</b> Hloušek</span></a>
     <nav aria-label="Hlavní navigace"><ul>
       <li><a href="#showreel">Showreel<i class="hd" style="--m:url(kresby/vlnka.svg)"></i></a></li>
       <li><a href="#prace">Práce<b class="hd navnum" aria-hidden="true"></b><i class="hd" style="--m:url(kresby/vlnka.svg)"></i></a></li>
@@ -173,7 +186,7 @@ html.intro .top .sig{visibility:hidden}
   <li><a href="#prace" data-s="prace"><i></i><span>Práce</span></a>
     <ol class="sub">
       <li><a href="#spot" data-c="1"><i class="hd" style="--m:url(kresby/cislo-1.svg)"></i><span>Spot</span></a></li>
-      <li><a href="#afko" data-c="2"><i class="hd" style="--m:url(kresby/cislo-2.svg)"></i><span>AFKo</span></a></li>
+      <li><a href="#afko" data-c="2"><i class="hd" style="--m:url(kresby/cislo-2.svg)"></i><span>Long-form střih</span></a></li>
       <li><a href="#optika-tisk" data-c="3"><i class="hd" style="--m:url(kresby/cislo-3.svg)"></i><span>Optika tisk</span></a></li>
       <li><a href="#optika-web" data-c="4"><i class="hd" style="--m:url(kresby/cislo-4.svg)"></i><span>Optika web</span></a></li>
     </ol></li>
@@ -233,7 +246,7 @@ html.intro .top .sig{visibility:hidden}
         <li><span class="lbl">Telefon</span><span class="val">+420 605 838 944</span><a class="chip solid" href="tel:+420605838944">Zavolat</a><button type="button" class="chip" data-copy="+420 605 838 944">Kopírovat</button></li>
       </ul></div></div>
     </div>
-    <div class="mark" id="mark"><img src="kresby/logo.svg" alt="Ručně psané iniciály JH s modrým stínem"></div>
+    <div class="mark" id="mark"><img width="1239" height="1569" src="kresby/logo.svg" alt="Ručně psané iniciály JH s modrým stínem"></div>
   </div>
   <i class="hd hero-arrow draw v" style="--m:url(kresby/sipka-zatocena.svg)" aria-hidden="true"></i>
 </section>
@@ -264,7 +277,7 @@ html.intro .top .sig{visibility:hidden}
       <p>Spot, který představil tým ČZU Farmers před prvním zápasem sezony i na sociálních sítích. Běžel v televizi i na kostce nad ledem.</p>
     </div>
     <div class="screen" data-yt="9B_mhXxW6RM" data-cursor>
-      <img src="https://i.ytimg.com/vi/9B_mhXxW6RM/maxresdefault.jpg" onerror="this.src='https://i.ytimg.com/vi/9B_mhXxW6RM/hqdefault.jpg'" alt="">
+      <img width="480" height="360" src="https://i.ytimg.com/vi/9B_mhXxW6RM/maxresdefault.jpg" alt="" decoding="async">
       <i class="hd play" style="--m:url(kresby/play.svg)" aria-hidden="true"></i>
       <div class="lower" aria-hidden="true"><b>SEASON OPENER 2026</b><span>OnePlay Sport · hala pro 11 000 diváků</span></div>
       <button type="button" aria-label="Přehrát spot Season Opener 2026"></button>
@@ -334,8 +347,8 @@ figcaption{font-size:14px;color:var(--mute);margin-top:12px}
           <p class="tools">Střih v DaVinci Resolve · <a href="https://youtu.be/9B_mhXxW6RM" target="_blank" rel="noopener">Přehrát na YouTube</a></p>
         </div>
         <div class="ch-media">
-          <a class="shot yt" href="https://youtu.be/9B_mhXxW6RM" target="_blank" rel="noopener" data-cursor aria-label="Přehrát na YouTube: spot Season Opener 2026"><img src="https://i.ytimg.com/vi/9B_mhXxW6RM/hqdefault.jpg" alt="" loading="lazy"><i class="hd" style="--m:url(kresby/play.svg)"></i></a>
-          <figure style="margin-top:28px"><button type="button" class="shot" data-lb><img src="images/mail-season-opener.jpg" alt="E-mail Season Opener: ČZU Farmers proti ČVUT Engineers" loading="lazy"></button><figcaption>Spot doplnil e-mail fanouškům se stejným vizuálem.</figcaption></figure>
+          <a class="shot yt" href="https://youtu.be/9B_mhXxW6RM" target="_blank" rel="noopener" data-cursor aria-label="Přehrát na YouTube: spot Season Opener 2026"><img width="480" height="360" src="https://i.ytimg.com/vi/9B_mhXxW6RM/hqdefault.jpg" alt="" loading="lazy" decoding="async"><i class="hd" style="--m:url(kresby/play.svg)"></i></a>
+          <figure style="margin-top:28px"><button type="button" class="shot" data-lb><img width="622" height="593" src="images/mail-season-opener.jpg" alt="E-mail Season Opener: ČZU Farmers proti ČVUT Engineers" loading="lazy" decoding="async"></button><figcaption>Spot doplnil e-mail fanouškům se stejným vizuálem.</figcaption></figure>
         </div>
       </div>
     </article>
@@ -344,18 +357,18 @@ figcaption{font-size:14px;color:var(--mute);margin-top:12px}
       <div class="ch-num" aria-hidden="true"><i class="hd sh" style="--m:url(kresby/cislo-2.svg);aspect-ratio:560/748"></i><i class="hd draw v" style="--m:url(kresby/cislo-2.svg);aspect-ratio:560/748"></i></div>
       <div class="ch-body">
         <div>
-          <p class="client">YouTuber AFKo · střih na zakázku</p>
-          <h3>Sedm videí pro cizí kanál, každé přes tisíc zhlédnutí</h3>
+          <p class="client">Long-form střih · YouTube kanál AFKo</p>
+          <h3>Sedm dlouhých videí, každé přes tisíc zhlédnutí</h3>
           <dl class="steps">
-            <div><dt>Zadání</dt><dd>Převzít střih videí pro youtubera AFKo.</dd></div>
-            <div><dt>Co jsem udělal</dt><dd>Kompletní střih sedmi videí během dvou až tří měsíců spolupráce.</dd></div>
+            <div><dt>Zadání</dt><dd>Převzít střih dlouhých videí na YouTube kanál AFKo.</dd></div>
+            <div><dt>Co jsem udělal</dt><dd>Kompletní střih sedmi long-form videí během dvou až tří měsíců spolupráce.</dd></div>
             <div><dt>Výsledek</dt><dd><span class="circ">1 400–2 000<i class="hd draw" style="--m:url(kresby/kruzek.svg)"></i></span> zhlédnutí u každého videa.</dd></div>
           </dl>
         </div>
         <div class="ch-media g3" style="grid-template-columns:1fr 1fr;align-content:start">
-          <figure style="grid-column:1/-1"><a class="shot yt" href="https://www.youtube.com/watch?v=6hwiYJhQES8" target="_blank" rel="noopener" data-cursor aria-label="Přehrát na YouTube: ON TO DOKÁZAL!"><img src="https://i.ytimg.com/vi/6hwiYJhQES8/hqdefault.jpg" alt="" loading="lazy"><i class="hd" style="--m:url(kresby/play.svg)"></i></a><figcaption>ON TO DOKÁZAL!</figcaption></figure>
-          <figure><a class="shot yt" href="https://www.youtube.com/watch?v=0QnsZ6MyB3U" target="_blank" rel="noopener" data-cursor aria-label="Přehrát na YouTube: Nejšílenější zápas Majoru, který nedával smysl"><img src="https://i.ytimg.com/vi/0QnsZ6MyB3U/hqdefault.jpg" alt="" loading="lazy"><i class="hd" style="--m:url(kresby/play.svg);width:30px;height:29px"></i></a><figcaption>Nejšílenější zápas Majoru, který nedával smysl</figcaption></figure>
-          <figure><a class="shot yt" href="https://www.youtube.com/watch?v=NGylWAYmKXs" target="_blank" rel="noopener" data-cursor aria-label="Přehrát na YouTube: Šílený zvrat v Atlantě proti nejlepšímu týmu na světě"><img src="https://i.ytimg.com/vi/NGylWAYmKXs/hqdefault.jpg" alt="" loading="lazy"><i class="hd" style="--m:url(kresby/play.svg);width:30px;height:29px"></i></a><figcaption>Šílený zvrat v Atlantě proti nejlepšímu týmu na světě</figcaption></figure>
+          <figure style="grid-column:1/-1"><a class="shot yt" href="https://www.youtube.com/watch?v=6hwiYJhQES8" target="_blank" rel="noopener" data-cursor aria-label="Přehrát na YouTube: ON TO DOKÁZAL!"><img width="480" height="360" src="https://i.ytimg.com/vi/6hwiYJhQES8/hqdefault.jpg" alt="" loading="lazy" decoding="async"><i class="hd" style="--m:url(kresby/play.svg)"></i></a><figcaption>ON TO DOKÁZAL!</figcaption></figure>
+          <figure><a class="shot yt" href="https://www.youtube.com/watch?v=0QnsZ6MyB3U" target="_blank" rel="noopener" data-cursor aria-label="Přehrát na YouTube: Nejšílenější zápas Majoru, který nedával smysl"><img width="480" height="360" src="https://i.ytimg.com/vi/0QnsZ6MyB3U/hqdefault.jpg" alt="" loading="lazy" decoding="async"><i class="hd" style="--m:url(kresby/play.svg);width:30px;height:29px"></i></a><figcaption>Nejšílenější zápas Majoru, který nedával smysl</figcaption></figure>
+          <figure><a class="shot yt" href="https://www.youtube.com/watch?v=NGylWAYmKXs" target="_blank" rel="noopener" data-cursor aria-label="Přehrát na YouTube: Šílený zvrat v Atlantě proti nejlepšímu týmu na světě"><img width="480" height="360" src="https://i.ytimg.com/vi/NGylWAYmKXs/hqdefault.jpg" alt="" loading="lazy" decoding="async"><i class="hd" style="--m:url(kresby/play.svg);width:30px;height:29px"></i></a><figcaption>Šílený zvrat v Atlantě proti nejlepšímu týmu na světě</figcaption></figure>
         </div>
       </div>
     </article>
@@ -374,10 +387,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:12px}
           <p class="tools">Affinity · <a href="https://www.optikahrdlickova.cz/" target="_blank" rel="noopener">Web klientky</a></p>
         </div>
         <div class="ch-media g2">
-          <figure><button type="button" class="shot" data-lb><img src="images/optika-letak.jpg" alt="Návrh letáku Optika – sleva 25 % k 25. výročí" loading="lazy"></button><figcaption>Návrh letáku</figcaption></figure>
-          <figure><button type="button" class="shot" data-lb><img src="images/optika-ulicnik.jpg" alt="Leták otištěný v časopise Uličník" loading="lazy"></button><figcaption>Otištěno v Uličníku</figcaption></figure>
-          <figure><button type="button" class="shot" data-lb><img src="images/optika-vizitka.jpg" alt="Návrh vizitky se slevou 10 %" loading="lazy"></button><figcaption>Návrh vizitky</figcaption></figure>
-          <figure><button type="button" class="shot" data-lb><img src="images/optika-vizitka-tisk.jpg" alt="Vytištěná vizitka v ruce" loading="lazy"></button><figcaption>Hotová vizitka z tisku</figcaption></figure>
+          <figure><button type="button" class="shot" data-lb><img width="1100" height="1526" src="images/optika-letak.jpg" alt="Návrh letáku Optika – sleva 25 % k 25. výročí" loading="lazy" decoding="async"></button><figcaption>Návrh letáku</figcaption></figure>
+          <figure><button type="button" class="shot" data-lb><img width="970" height="1320" src="images/optika-ulicnik.jpg" alt="Leták otištěný v časopise Uličník" loading="lazy" decoding="async"></button><figcaption>Otištěno v Uličníku</figcaption></figure>
+          <figure><button type="button" class="shot" data-lb><img width="1063" height="591" src="images/optika-vizitka.jpg" alt="Návrh vizitky se slevou 10 %" loading="lazy" decoding="async"></button><figcaption>Návrh vizitky</figcaption></figure>
+          <figure><button type="button" class="shot" data-lb><img width="1080" height="680" src="images/optika-vizitka-tisk.jpg" alt="Vytištěná vizitka v ruce" loading="lazy" decoding="async"></button><figcaption>Hotová vizitka z tisku</figcaption></figure>
         </div>
       </div>
     </article>
@@ -398,11 +411,11 @@ figcaption{font-size:14px;color:var(--mute);margin-top:12px}
         </div>
         <div class="ch-media webg">
           <div class="col">
-            <figure><button type="button" class="shot" data-lb><img src="images/optika-web-uvod.jpg" alt="Návrh webu Optika: úvodní obrazovka s logem" loading="lazy"></button><figcaption>Úvodní obrazovka</figcaption></figure>
-            <figure><button type="button" class="shot" data-lb><img src="images/optika-web-obruby.jpg" alt="Návrh webu: sekce s obrubami a značkami" loading="lazy"></button><figcaption>Obruby a značky</figcaption></figure>
-            <figure><button type="button" class="shot" data-lb><img src="images/optika-web-poukaz.jpg" alt="Návrh webu: dárkový poukaz" loading="lazy"></button><figcaption>Dárkové poukazy</figcaption></figure>
+            <figure><button type="button" class="shot" data-lb><img width="1400" height="875" src="images/optika-web-uvod.jpg" alt="Návrh webu Optika: úvodní obrazovka s logem" loading="lazy" decoding="async"></button><figcaption>Úvodní obrazovka</figcaption></figure>
+            <figure><button type="button" class="shot" data-lb><img width="1400" height="760" src="images/optika-web-obruby.jpg" alt="Návrh webu: sekce s obrubami a značkami" loading="lazy" decoding="async"></button><figcaption>Obruby a značky</figcaption></figure>
+            <figure><button type="button" class="shot" data-lb><img width="1400" height="527" src="images/optika-web-poukaz.jpg" alt="Návrh webu: dárkový poukaz" loading="lazy" decoding="async"></button><figcaption>Dárkové poukazy</figcaption></figure>
           </div>
-          <figure><button type="button" class="shot" data-lb style="border-radius:18px"><img src="images/optika-web-mobil.jpg" alt="Návrh webu Optika na mobilu" loading="lazy"></button><figcaption>Mobilní verze</figcaption></figure>
+          <figure><button type="button" class="shot" data-lb style="border-radius:18px"><img width="600" height="1298" src="images/optika-web-mobil.jpg" alt="Návrh webu Optika na mobilu" loading="lazy" decoding="async"></button><figcaption>Mobilní verze</figcaption></figure>
         </div>
       </div>
     </article>
@@ -443,10 +456,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:12px}
         <p>Každý e-mail má jeden cíl: přivést lidi na zápas, naplnit autobus nebo prodat vstupenky.</p>
         <p class="win"><i class="hd" style="--m:url(kresby/fajfka.svg)"></i>Autobus na výjezd do Plzně se naplnil.</p>
         <div class="mail4">
-          <button type="button" class="shot" data-lb><img src="images/mail-vyjezd-plzen.jpg" alt="E-mail Přibal kámoše: výjezd fanoušků do Plzně" loading="lazy"></button>
-          <button type="button" class="shot" data-lb><img src="images/mail-season-opener.jpg" alt="E-mail Season Opener" loading="lazy"></button>
-          <button type="button" class="shot" data-lb><img src="images/mail-pochod-bitva.jpg" alt="E-mail Pochod ČZU na Bitvu o Prahu" loading="lazy"></button>
-          <button type="button" class="shot" data-lb><img src="images/mail-posledni-zapas.jpg" alt="E-mail o posledním domácím zápase roku" loading="lazy"></button>
+          <button type="button" class="shot" data-lb><img width="615" height="603" src="images/mail-vyjezd-plzen.jpg" alt="E-mail Přibal kámoše: výjezd fanoušků do Plzně" loading="lazy" decoding="async"></button>
+          <button type="button" class="shot" data-lb><img width="622" height="593" src="images/mail-season-opener.jpg" alt="E-mail Season Opener" loading="lazy" decoding="async"></button>
+          <button type="button" class="shot" data-lb><img width="614" height="569" src="images/mail-pochod-bitva.jpg" alt="E-mail Pochod ČZU na Bitvu o Prahu" loading="lazy" decoding="async"></button>
+          <button type="button" class="shot" data-lb><img width="610" height="671" src="images/mail-posledni-zapas.jpg" alt="E-mail o posledním domácím zápase roku" loading="lazy" decoding="async"></button>
         </div>
         <p class="tools" style="margin:0">CRM Relatoo</p>
       </article>
@@ -454,7 +467,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:12px}
         <p class="client" style="margin:0">ČZU Farmers Prague · grafika</p>
         <h3>Poděkování hráčům na galavečer</h3>
         <p>Vlastní grafika pro každého hráče, který v týmu končí: koláž z fotek ze zápasů, klubové barvy a dominantní číslo dresu.</p>
-        <button type="button" class="shot" data-lb style="max-width:340px"><img src="images/farmers-galavecer.jpg" alt="Grafika hráče ČZU Farmers s číslem 21 pro galavečer" loading="lazy"></button>
+        <button type="button" class="shot" data-lb style="max-width:340px"><img width="900" height="1276" src="images/farmers-galavecer.jpg" alt="Grafika hráče ČZU Farmers s číslem 21 pro galavečer" loading="lazy" decoding="async"></button>
       </article>
       <article class="card">
         <p class="client" style="margin:0">ČZU Farmers Prague · web a profily</p>
@@ -509,10 +522,10 @@ figcaption{font-size:14px;color:var(--mute);margin-top:12px}
       <p class="small">Projekt se teprve rozjíždí, ukázky jsou koncepty.</p>
     </div>
     <div class="now-media">
-      <figure style="grid-column:1/-1"><button type="button" class="shot" data-lb><img src="images/esport-socialni.jpg" alt="Šablony příspěvků Farmers eSport: game day, výsledek, představení hráče, nové dresy, watch party, logo" loading="lazy"></button><figcaption>Šablony příspěvků</figcaption></figure>
-      <figure style="grid-column:1/-1"><button type="button" class="shot" data-lb><img src="images/esport-dresy.jpg" alt="Návrhy dresů Farmers eSport: domácí, venkovní a black edition" loading="lazy"></button><figcaption>Dresy: domácí, venkovní a black edition</figcaption></figure>
-      <figure><button type="button" class="shot" data-lb><img src="images/esport-manual.jpg" alt="Titulní strana brand manuálu Farmers eSport" loading="lazy"></button><figcaption>Brand manuál</figcaption></figure>
-      <figure><button type="button" class="shot" data-lb><img src="images/esport-barvy.jpg" alt="Barevná paleta Farmers eSport" loading="lazy"></button><figcaption>Barvy</figcaption></figure>
+      <figure style="grid-column:1/-1"><button type="button" class="shot" data-lb><img width="1580" height="1050" src="images/esport-socialni.jpg" alt="Šablony příspěvků Farmers eSport: game day, výsledek, představení hráče, nové dresy, watch party, logo" loading="lazy" decoding="async"></button><figcaption>Šablony příspěvků</figcaption></figure>
+      <figure style="grid-column:1/-1"><button type="button" class="shot" data-lb><img width="1600" height="472" src="images/esport-dresy.jpg" alt="Návrhy dresů Farmers eSport: domácí, venkovní a black edition" loading="lazy" decoding="async"></button><figcaption>Dresy: domácí, venkovní a black edition</figcaption></figure>
+      <figure><button type="button" class="shot" data-lb><img width="1400" height="788" src="images/esport-manual.jpg" alt="Titulní strana brand manuálu Farmers eSport" loading="lazy" decoding="async"></button><figcaption>Brand manuál</figcaption></figure>
+      <figure><button type="button" class="shot" data-lb><img width="1400" height="788" src="images/esport-barvy.jpg" alt="Barevná paleta Farmers eSport" loading="lazy" decoding="async"></button><figcaption>Barvy</figcaption></figure>
     </div>
   </div>
 </section>
@@ -743,6 +756,8 @@ figcaption{font-size:14px;color:var(--mute);margin-top:12px}
   rb.addEventListener('click',function(){var o=reach.classList.toggle('open');rb.setAttribute('aria-expanded',o);});
   document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){navigator.clipboard.writeText(b.dataset.copy).then(function(){var t=b.textContent;b.textContent='Zkopírováno';setTimeout(function(){b.textContent=t},1600);});});});
 
+  /* náhled showreelu: když chybí velký náhled, použije se menší */
+  document.querySelectorAll('.screen img').forEach(function(i){i.addEventListener('error',function(){if(i.src.indexOf('hqdefault')<0)i.src='https://i.ytimg.com/vi/9B_mhXxW6RM/hqdefault.jpg';});});
   /* showreel: video se načte až po kliknutí */
   var sc=document.querySelector('.screen');
   sc.querySelector('button').addEventListener('click',function(){
