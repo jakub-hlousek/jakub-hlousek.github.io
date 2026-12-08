@@ -174,13 +174,13 @@ html.intro .top .sig{visibility:hidden}
 .rail-l{left:28px}
 .rail-l ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
 .rail-l a{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:13px;font-weight:600;color:var(--mute)}
-.rail-l a i{width:22px;height:3px;background:var(--line);border-radius:2px;transition:width .25s,background .25s}
+.rail-l a>i:not(.hd){display:block;width:24px;height:6px;background:#b9b4a6;-webkit-mask:url(kresby/linka.svg) 0 0/100% 100% no-repeat;mask:url(kresby/linka.svg) 0 0/100% 100% no-repeat;transition:width .25s,background .25s}
 .rail-l a span{opacity:0;transform:translateX(-4px);transition:.2s}
 .rail-l a:hover span,.rail-l a.act span{opacity:1;transform:none}
-.rail-l a.act{color:var(--ink)}.rail-l a.act i{width:40px;background:var(--blue)}
+.rail-l a.act{color:var(--ink)}.rail-l a.act>i:not(.hd){width:42px;height:7px;background:var(--blue)}
 .rail-l .sub{gap:8px;margin:10px 0 2px 0;padding:0}
 .rail-l .sub a{gap:8px}
-.rail-l .sub .hd{width:18px;height:22px;background:currentColor;color:var(--line);transition:color .25s,transform .25s}
+.rail-l .sub .hd{width:18px;height:22px;background:currentColor;color:#b9b4a6;transition:color .25s,transform .25s}
 .rail-l .sub a.act .hd{color:var(--blue);transform:scale(1.25)}
 .rail-l .sub a.act span{opacity:1;transform:none}
 .rail-r{right:24px;writing-mode:vertical-rl;font-size:13px;font-weight:600;color:var(--mute);letter-spacing:.02em}
@@ -794,7 +794,12 @@ figcaption{font-size:14px;color:var(--mute);margin-top:12px}
   /* kurzor Přehrát */
   var cur=document.getElementById('cur');
   if(matchMedia('(hover:hover)').matches){
-    addEventListener('pointermove',function(e){cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';var t=e.target.closest&&e.target.closest('[data-cursor]');cur.classList.toggle('on',!!t);},{passive:true});
+    var px=-1,py=-1;
+    function curCheck(el){var t=el&&el.closest&&el.closest('[data-cursor]');cur.classList.toggle('on',!!t);}
+    addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY;cur.style.left=px+'px';cur.style.top=py+'px';curCheck(e.target);},{passive:true});
+    /* při scrollu se myš nehýbe, ale obsah pod ní ano: znovu zjistit, co pod kurzorem je */
+    addEventListener('scroll',function(){if(px<0)return;curCheck(document.elementFromPoint(px,py));},{passive:true});
+    document.addEventListener('pointerleave',function(){cur.classList.remove('on')});
   }
 
   /* galerie: prochází všechny obrázky na webu, ukazuje, ke kterému projektu patří, a po zavření vrátí na jeho místo */
