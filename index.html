@@ -339,7 +339,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:12px}
       <p class="mute">Ke každé uvádím zadání, co jsem udělal sám a jak to dopadlo.</p>
     </div>
 
-    <article id="spot" data-n="1" class="ch" data-lbgroup="spot">
+    <article id="spot" data-n="1" class="ch" data-lbgroup="spot" data-lbname="Spot">
       <div class="ch-num" aria-hidden="true"><i class="hd sh" style="--m:url(kresby/cislo-1.svg);aspect-ratio:322/715"></i><i class="hd draw v" style="--m:url(kresby/cislo-1.svg);aspect-ratio:322/715"></i></div>
       <div class="ch-body">
         <div>
@@ -379,7 +379,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:12px}
       </div>
     </article>
 
-    <article id="optika-tisk" data-n="3" class="ch" data-lbgroup="optika">
+    <article id="optika-tisk" data-n="3" class="ch" data-lbgroup="optika" data-lbname="Optika tisk">
       <div class="ch-num" aria-hidden="true"><i class="hd sh" style="--m:url(kresby/cislo-3.svg);aspect-ratio:455/781"></i><i class="hd draw v" style="--m:url(kresby/cislo-3.svg);aspect-ratio:455/781"></i></div>
       <div class="ch-body">
         <div>
@@ -401,7 +401,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:12px}
       </div>
     </article>
 
-    <article id="optika-web" data-n="4" class="ch flip" data-lbgroup="optika-web">
+    <article id="optika-web" data-n="4" class="ch flip" data-lbgroup="optika-web" data-lbname="Optika web">
       <div class="ch-num" aria-hidden="true"><i class="hd sh" style="--m:url(kresby/cislo-4.svg);aspect-ratio:488/744"></i><i class="hd draw v" style="--m:url(kresby/cislo-4.svg);aspect-ratio:488/744"></i></div>
       <div class="ch-body">
         <div>
@@ -460,7 +460,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:12px}
       <p class="mute">Většinou pro ČZU Farmers Prague, kde jako digitální specialista mám na starost web, e-maily, sítě i grafiku.</p>
     </div>
     <div class="more">
-      <article class="card" data-lbgroup="mailing">
+      <article class="card" data-lbgroup="mailing" data-lbname="E-maily">
         <p class="client" style="margin:0">ČZU Farmers Prague · e-mailing</p>
         <h3>E-maily, které přivedly fanoušky na zimák</h3>
         <p>Každý e-mail má jeden cíl: přivést lidi na zápas, naplnit autobus nebo prodat vstupenky.</p>
@@ -473,7 +473,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:12px}
         </div>
         <p class="tools" style="margin:0">CRM Relatoo</p>
       </article>
-      <article class="card" data-lbgroup="galavecer">
+      <article class="card" data-lbgroup="galavecer" data-lbname="Galavečer">
         <p class="client" style="margin:0">ČZU Farmers Prague · grafika</p>
         <h3>Poděkování hráčům na galavečer</h3>
         <p>Vlastní grafika pro každého hráče, který v týmu končí: koláž z fotek ze zápasů, klubové barvy a dominantní číslo dresu.</p>
@@ -518,7 +518,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:12px}
 .now .small{font-size:14px;color:#c9ceff}
 @media(max-width:900px){.now-grid{grid-template-columns:1fr}}
 </style>
-<section class="now" id="pracuji" aria-labelledby="pracuji-h" data-lbgroup="esport">
+<section class="now" id="pracuji" aria-labelledby="pracuji-h" data-lbgroup="esport" data-lbname="Farmers eSports">
   <div class="wrap now-grid">
     <div>
       <p class="lbl"><i class="hd" style="--m:url(kresby/vykricnik.svg)"></i>Na čem právě pracuji</p>
@@ -615,22 +615,29 @@ figcaption{font-size:14px;color:var(--mute);margin-top:12px}
 .lb{border:0;padding:0;max-width:none;max-height:none;width:100%;height:100%;background:rgba(13,15,26,.94);color:var(--paper)}
 .lb::backdrop{background:transparent}
 .lb[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
-.lb-top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;font-weight:600}
-.lb-stage{display:grid;place-items:center;padding:0 70px;min-height:0}
-.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+.lb-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:16px 20px;font-weight:600}
+.lb-map{display:flex;flex-wrap:wrap;gap:6px}
+.lb .lb-map button{background:transparent;color:var(--paper);border:1.5px solid rgba(239,236,228,.3);font-size:13px;font-weight:600;padding:6px 12px;transition:background .2s,color .2s,border-color .2s}
+.lb .lb-map button:hover{border-color:var(--paper)}
+.lb .lb-map button[aria-current="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.lb-map small{font-size:11px;opacity:.65;margin-left:5px}
+.lb-where{display:block;font-weight:700;color:var(--paper);margin-bottom:4px}
+.lb-where i{font-style:normal;font-weight:400;color:#9c9ba0;margin-left:8px}
+.lb-stage{position:relative;margin:0 70px;min-height:0}
+.lb-stage img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
 .lb-cap{text-align:center;padding:14px 20px 24px;margin:0;color:#c9c8c2}
 .lb button{font:inherit;background:var(--paper);color:var(--ink);border:0;border-radius:99px;cursor:pointer;font-weight:700}
-.lb-close{padding:8px 18px}
+.lb-close{padding:8px 18px;flex:none}
 .lb-nav{position:absolute;top:50%;width:52px;height:52px;display:grid;place-items:center;transform:translateY(-50%)}
 .lb-nav .hd{width:28px;height:12px}
 .lb-prev{left:12px}.lb-prev .hd{transform:scaleX(-1)}
 .lb-next{right:12px}
-@media(max-width:600px){.lb-stage{padding:0 10px}.lb-nav{top:auto;bottom:14px;transform:none}}
+@media(max-width:600px){.lb-stage{margin:0 10px}.lb-nav{top:auto;bottom:14px;transform:none}.lb-cap{padding:14px 74px 22px;min-height:84px}}
 </style>
 <dialog class="lb" id="lb" aria-label="Zvětšený obrázek">
-  <div class="lb-top"><span id="lbCount"></span><button type="button" class="lb-close" id="lbClose">Zavřít</button></div>
+  <div class="lb-top"><nav class="lb-map" id="lbMap" aria-label="Projekty v galerii"></nav><button type="button" class="lb-close" id="lbClose">Zavřít</button></div>
   <div class="lb-stage"><img id="lbImg" alt=""></div>
-  <p class="lb-cap" id="lbCap"></p>
+  <p class="lb-cap"><span class="lb-where" id="lbCount"></span><span id="lbCap"></span></p>
   <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Předchozí obrázek"><i class="hd" style="--m:url(kresby/sipka-doprava.svg)"></i></button>
   <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Další obrázek"><i class="hd" style="--m:url(kresby/sipka-doprava.svg)"></i></button>
 </dialog>
@@ -790,14 +797,28 @@ figcaption{font-size:14px;color:var(--mute);margin-top:12px}
     addEventListener('pointermove',function(e){cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';var t=e.target.closest&&e.target.closest('[data-cursor]');cur.classList.toggle('on',!!t);},{passive:true});
   }
 
-  /* galerie */
-  var lb=document.getElementById('lb'),img=document.getElementById('lbImg'),cap=document.getElementById('lbCap'),cnt=document.getElementById('lbCount'),list=[],idx=0,opener=null;
-  function show(i){idx=(i+list.length)%list.length;var im=list[idx].querySelector('img');img.src=im.currentSrc||im.src;img.alt=im.alt;cap.textContent=im.alt;cnt.textContent=(idx+1)+' / '+list.length;}
-  document.querySelectorAll('[data-lb]').forEach(function(b){b.addEventListener('click',function(){
-    var g=b.closest('[data-lbgroup]');list=[].slice.call((g||document).querySelectorAll('[data-lb]'));opener=b;show(list.indexOf(b));lb.showModal();if(lenis)lenis.stop();
-  });});
+  /* galerie: prochází všechny obrázky na webu, ukazuje, ke kterému projektu patří, a po zavření vrátí na jeho místo */
+  var lb=document.getElementById('lb'),img=document.getElementById('lbImg'),cap=document.getElementById('lbCap'),cnt=document.getElementById('lbCount'),map=document.getElementById('lbMap');
+  var list=[].slice.call(document.querySelectorAll('[data-lb]')),idx=0,groups=[];
+  list.forEach(function(b){var g=b.closest('[data-lbgroup]'),k=g?g.dataset.lbgroup:'jine';var gr=groups.filter(function(x){return x.k===k})[0];
+    if(!gr){gr={k:k,name:g?g.dataset.lbname:'Další',items:[]};groups.push(gr);} gr.items.push(b); b._g=gr;});
+  groups.forEach(function(gr){var bt=document.createElement('button');bt.type='button';bt.innerHTML=gr.name+'<small>'+gr.items.length+'</small>';
+    bt.addEventListener('click',function(){show(list.indexOf(gr.items[0]))});gr.btn=bt;map.appendChild(bt);});
+  function show(i){idx=(i+list.length)%list.length;var b=list[idx],im=b.querySelector('img'),gr=b._g;
+    img.src=im.currentSrc||im.src;img.alt=im.alt;cap.textContent=im.alt;
+    cnt.innerHTML='';cnt.appendChild(document.createTextNode(gr.name+' '+(gr.items.indexOf(b)+1)+' / '+gr.items.length));
+    var all=document.createElement('i');all.textContent='obrázek '+(idx+1)+' z '+list.length;cnt.appendChild(all);
+    groups.forEach(function(g){g.btn.setAttribute('aria-current',g===gr?'true':'false')});}
+  list.forEach(function(b){b.addEventListener('click',function(){show(list.indexOf(b));lb.showModal();if(lenis)lenis.stop();});});
   function close(){lb.close();}
-  lb.addEventListener('close',function(){if(lenis)lenis.start();if(opener)opener.focus();});
+  lb.addEventListener('close',function(){
+    if(lenis)lenis.start();
+    var b=list[idx]; /* vrátí stránku k právě prohlíženému obrázku (až po vrácení fokusu dialogem) */
+    setTimeout(function(){
+      b.focus({preventScroll:true});
+      if(lenis) lenis.scrollTo(b,{offset:-(innerHeight/2-b.offsetHeight/2),immediate:true}); else b.scrollIntoView({block:'center',behavior:'instant'});
+    },0);
+  });
   document.getElementById('lbClose').onclick=close;
   document.getElementById('lbPrev').onclick=function(){show(idx-1)};
   document.getElementById('lbNext').onclick=function(){show(idx+1)};
